@@ -66,7 +66,7 @@ def render(D: dict) -> None:
         ("Acciones", len(v), f"{v['Dirección'].nunique()} direcciones · {v['Eje corto'].nunique()} ejes"),
         ("Acciones implementadas", int((v["Estado actual"] == "Implementado").sum()), "", COLOR_ESTADO["Implementado"]),
         ("Acciones en proceso", int((v["Estado actual"] == "En proceso").sum()), "", COLOR_ESTADO["En proceso"]),
-        ("Acciones en riesgo o sin iniciar", riesgo, "", COLOR_ESTADO["En riesgo de retraso"] if riesgo else AZUL),
+        *([("Acciones en riesgo o sin iniciar", riesgo, "", COLOR_ESTADO["En riesgo de retraso"])] if riesgo else []),   # con 0 no se muestra (jefatura, 03/12/2026)
         ("Avance operativo promedio", pct(v["Avance (%)"].mean()), ""),
         ("Avance de la meta promedio", pct(v["Avance de la meta (%)"].mean()), ""),
         ("Acciones actualizadas esta semana", f"{camb} / {len(v)}", f"respecto al {fecha(ant)}" if ant else "sin registro previo",

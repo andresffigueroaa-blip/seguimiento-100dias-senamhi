@@ -316,7 +316,7 @@ def _estado(v, lista) -> str:
     p = plano(v)
     if not p:
         return ""
-    if "implement" in p or "complet" in p or "culmin" in p:
+    if "implement" in p or "complet" in p or "culmin" in p or "conclu" in p:      # «Concluido» es lo mismo que «Implementado»
         return "Implementado" if "Implementado" in lista else "Completado"
     if "riesgo" in p or "retras" in p:
         return "En riesgo de retraso" if "En riesgo de retraso" in lista else "Con riesgo / retraso"
